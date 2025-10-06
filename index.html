@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body { font-family: sans-serif; text-align: center; padding: 2em; }
+      input, button { font-size: 1.2em; margin-top: 1em; }
+      #result { margin-top: 1.5em; font-size: 1.2em; }
+      a { display: block; margin-top: 1em; font-size: 1.1em; color: blue; text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <h1>베토벤(@HobXXI3)의 Apple Music ID를 알기 위해서는 계정주의 실명을 입력하세요.</h1>
+    <input type="text" id="nameInput" placeholder="이름을 입력하세요" />
+    <br/>
+    <button onclick="submitName()">제출</button>
+    <div id="result"></div>
+
+    <script>
+      function submitName() {
+        const name = document.getElementById("nameInput").value.trim();
+        google.script.run.withSuccessHandler(function(response) {
+          const result = document.getElementById("result");
+          if (response.success) {
+            result.innerHTML = `정답입니다! 내 애플뮤직 ID는: ${response.id}<br/>
+              <a href="${response.link}" target="_blank">Apple Music 프로필로 이동</a>`;
+            result.style.color = "green";
+          } else {
+            result.innerText = "틀렸습니다. 다시 시도해 보세요.";
+            result.style.color = "red";
+          }
+        }).checkName(name);
+      }
+    </script>
+  </body>
+</html>
